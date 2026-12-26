@@ -5,5 +5,6 @@ default:
     @just --list
 
 # Run the test suite (RSpec)
+[positional-arguments]
 test *args:
-    bundle exec rspec {{args}}
+    bundle exec rspec "$@"
