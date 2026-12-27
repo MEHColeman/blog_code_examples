@@ -32,7 +32,11 @@ Ruby example scripts for posts on blog.mehcoleman.com. The repository is public.
 | `docs/system/features/` | Requirements, stories, design and acceptance |
 | `docs/system/architecture.md` | C4 diagrams and parts |
 | `docs/system/context.md` | Who it is for, and what limits it |
+| `docs/system/business/` | Why it exists, for whom, its scope and strategy |
+| `docs/system/runbook.md` | Install, change, roll back and restore |
 | `docs/backlog/goals.md` | What the project is for |
+| `docs/record/test-results.md` | The test that covers each acceptance entry |
+| `CHANGELOG.md` | What changed, by month |
 | `docs/record/journal/` | What happened |
 
 ## Conventions
@@ -52,3 +56,7 @@ Ruby example scripts for posts on blog.mehcoleman.com. The repository is public.
 | `DES` | each feature's `design.md` | Design decisions |
 | `AC` | each feature's `acceptance.md` | Verified criteria |
 | `CTX` | `docs/system/context.md` | Constraints |
+| `DRV` | `docs/system/business/environment.md` | Drivers, the reasons for the goal |
+| `STK` | `docs/system/business/stakeholders.md` | Stakeholders |
+| `SCOPE` | `docs/system/business/scope.md` | What is in scope and what is out |
+| `STRAT` | `docs/system/business/strategy.md` | How the goal is reached |

@@ -34,3 +34,13 @@ C4Container
     Rel(checks, scripts, "Reads")
     Rel(service, checks, "Runs")
 ```
+
+## Deployment view
+
+Nothing runs as a service.
+
+| Part | Where it is | What puts it there |
+| --- | --- | --- |
+| The scripts that posts link to | GitHub, on the branch `master` | A merge into `master` |
+| A script that a reader runs | The reader's own computer, with their own Ruby | The reader |
+| `just check` | A container made from `containers/check/Containerfile` | A pushed commit |
