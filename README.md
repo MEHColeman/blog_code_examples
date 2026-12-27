@@ -32,7 +32,7 @@ Each file is a script of its own, for example:
 ruby ruby_concurrency/fork_example.rb
 ```
 
-Some stop with an error on purpose, to show what a Ruby version refuses. The
+Some stop with an error on purpose, to show a call that Ruby refuses. The
 comments in the file say which call. Several concurrency examples start 8000
 threads, and `safer_counter_example.rb` takes more than ten minutes.
 
@@ -41,6 +41,9 @@ threads, and `safer_counter_example.rb` takes more than ten minutes.
 ```
 just check
 ```
+
+It needs `just`, and either RSpec and Cucumber or podman. With podman it builds
+`containers/check/Containerfile` and runs in that image.
 
 It checks that every Ruby file parses, that each linked file is still there, and
 that the paths in the documents exist. It does not run the examples.

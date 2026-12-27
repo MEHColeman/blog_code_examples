@@ -3,6 +3,7 @@
 ## AC-3 — Each example stands alone (REQ-F-3)
 
 - No Ruby file outside `spec/` and `features/` uses `require_relative` or loads another file of the repository.
+- This is read from the code. The check runs no example, so it does not show that each one runs.
 
 ## AC-2 — Every Ruby file parses (REQ-F-2)
 
