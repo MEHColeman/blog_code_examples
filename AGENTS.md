@@ -1,13 +1,12 @@
-Read `docs/seed.md` first, when it exists: what this project is, the directory map, the entry points, the commands and the conventions.
-
 # blog_code_examples — agent instructions
 
-This is a software-delivery project at `personal/blog_code_examples`. Tasks are tracked in GitHub issues (`task-store.sh` in coding_agents).
-The session journal is `docs/record/journal.md`. `CLAUDE.md` is a symlink to this
-file, so both harnesses read the same instructions.
+Read `docs/seed.md` first. It says what the project is and where each document lives.
 
-## How to write
-
-- Plain English, ordinary words. Name things by what they are.
-- Short sentences, under 25 words, one idea each.
-- No AI attribution anywhere: not on commits, pull requests, issues or docs.
+- This repository is public. Write nothing private in it.
+- Never move or rename a file that a blog post links to.
+- Tasks are GitHub issues of this repository. Keep no list of tasks in a file.
+- Write plain English: short sentences, ordinary words, one idea in each.
+- Work on a branch, and land it through a pull request. `just check` runs on each pushed commit.
+- A change to a requirement or a design choice changes its document in the same work.
+- No line that credits an AI or a tool, anywhere.
+- `CLAUDE.md` is a link to this file.

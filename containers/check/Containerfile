@@ -1,0 +1,34 @@
+# The image `just check` runs in. It holds Ruby, `just`, RSpec and Cucumber.
+# The check runs with no network, so everything is installed here.
+#
+# No flag on RUN or FROM, no ADD from a URL, and a full version tag.
+
+FROM docker.io/library/ruby:3.4.13-slim-bookworm
+
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
+# just 1.58.0, checked against a SHA-384 written here.
+RUN set -eu; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends build-essential ca-certificates curl git; \
+    rm -rf /var/lib/apt/lists/*; \
+    case "$(uname -m)" in \
+      x86_64) just_arch=x86_64; \
+        just_sha384=3fb43bb190898bb07ecb0d326e80ac51c6e61c6bbf693f126d83d017d23ad04b439ea853e436ff5bde5531204f2aca25 ;; \
+      aarch64) just_arch=aarch64; \
+        just_sha384=c5fb6d5fdc16e1fbdd33e9f5b1312d45c2fbb976913d91370d153df64c6b01646bc573bbfdde5114a84d2ffc8c1a3852 ;; \
+      *) echo "check image: no just build for $(uname -m)" >&2; exit 1 ;; \
+    esac; \
+    just_tar="just-1.58.0-${just_arch}-unknown-linux-musl.tar.gz"; \
+    cd /tmp; \
+    curl -fsSL --retry 3 -o "$just_tar" \
+      "https://github.com/casey/just/releases/download/1.58.0/${just_tar}"; \
+    echo "${just_sha384}  ${just_tar}" | sha384sum -c -; \
+    tar -xzf "$just_tar" just; \
+    install -m 0755 just /usr/local/bin/just; \
+    rm -rf /tmp/just*; \
+    gem install --no-document rspec -v 3.13.1; \
+    gem install --no-document cucumber -v 10.1.0; \
+    just --version; \
+    cucumber --version
