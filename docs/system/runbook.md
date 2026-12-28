@@ -10,7 +10,7 @@ runs as a service.
 3. For `pry_example/pry_example.rb` only, run `gem install pry pry-byebug`.
 4. Run one example, such as `ruby ruby_concurrency/fork_example.rb`.
 
-`README.md` says which examples stop with an error on purpose and which take long.
+Some examples stop with an error on purpose, and the comments in the file say which call. `README.md` says which take long.
 
 ## Deploy
 
